@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - How It's Made</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #F0FDF4; /* Mint 50 */
+            overflow: hidden;
+            padding: 50px 80px;
+        }
+
+        /* Background Graphics */
+        .bg-leaf {
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            font-size: 400px;
+            color: #DCFCE7; /* Mint 100 */
+            transform: rotate(-20deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #059669; /* Emerald 600 */
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px solid #A7F3D0;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #064E3B; /* Emerald 900 */
+            line-height: 1.1;
+        }
+
+        /* Circular Flow Diagram */
+        .flow-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            margin-top: 10px;
+        }
+
+        .circle-track-container {
+            width: 580px;
+            height: 580px;
+            position: relative;
+        }
+
+        .track-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: spin-slow 60s linear infinite;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Center Hub */
+        .center-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 4px solid #ECFDF5;
+            z-index: 5;
+        }
+
+        .hub-icon {
+            font-size: 40px;
+            color: #059669;
+            margin-bottom: 8px;
+        }
+
+        .hub-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #1F2937;
+            line-height: 1.2;
+        }
+
+        /* Process Steps */
+        .step-card {
+            position: absolute;
+            width: 220px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E5E7EB;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: scale(1.05);
+            border-color: #34D399;
+            z-index: 20;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -12px;
+            background-color: #059669;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid white;
+        }
+
+        .step-icon-box {
+            width: 48px;
+            height: 48px;
+            background-color: #ECFDF5;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #059669;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: #6B7280;
+            line-height: 1.4;
+        }
+
+        /* Positioning the 5 cards around the circle (Radius ~240px) */
+        /* Center is 290, 290 */
+        
+        /* Step 1: Top (Angle -90deg) */
+        .pos-1 { top: 0px; left: 180px; } /* x: 290 + 0, y: 290 - 240 */
+
+        /* Step 2: Top Right (Angle -18deg) */
+        .pos-2 { top: 120px; left: 450px; } 
+
+        /* Step 3: Bottom Right (Angle 54deg) */
+        .pos-3 { top: 380px; left: 390px; }
+
+        /* Step 4: Bottom Left (Angle 126deg) */
+        .pos-4 { top: 380px; left: -30px; }
+
+        /* Step 5: Top Left (Angle 198deg) */
+        .pos-5 { top: 120px; left: -90px; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Decorative BG -->
+<div class="bg-leaf">
+<i class="fas fa-leaf"></i>
+</div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<p>HOW IT'S MADE</p>
+</div>
+<h1 class="title">From Waste to Wall</h1>
+<p style="color: #4B5563; margin-top: 8px; font-size: 18px;">A closed-loop manufacturing process that gives plastic a second life.</p>
+</div>
+<!-- Circular Process -->
+<div class="flow-wrapper">
+<div class="circle-track-container">
+<!-- Track SVG -->
+<svg class="track-svg" viewbox="0 0 600 600">
+<!-- Dashed Circle -->
+<circle cx="300" cy="300" fill="none" r="230" stroke="#CBD5E1" stroke-dasharray="10, 10" stroke-width="2"></circle>
+<!-- Arrows on the path -->
+<path d="M 300 70 A 230 230 0 0 1 518 220" fill="none" stroke="#34D399" stroke-linecap="round" stroke-width="4"></path>
+<polygon fill="#34D399" points="518,220 510,210 526,210"></polygon>
+<path d="M 518 220 A 230 230 0 0 1 435 486" fill="none" stroke="#A7F3D0" stroke-dasharray="5,5" stroke-width="2"></path>
+<path d="M 435 486 A 230 230 0 0 1 165 486" fill="none" stroke="#A7F3D0" stroke-dasharray="5,5" stroke-width="2"></path>
+<path d="M 165 486 A 230 230 0 0 1 82 220" fill="none" stroke="#A7F3D0" stroke-dasharray="5,5" stroke-width="2"></path>
+<path d="M 82 220 A 230 230 0 0 1 300 70" fill="none" stroke="#A7F3D0" stroke-dasharray="5,5" stroke-width="2"></path>
+</svg>
+<!-- Center Hub -->
+<div class="center-hub">
+<i class="fas fa-recycle hub-icon"></i>
+<div class="hub-text">100%<br/>Recycled<br/>Economy</div>
+</div>
+<!-- Step 1: Collection -->
+<div class="step-card pos-1">
+<div class="step-number">1</div>
+<div class="step-icon-box">
+<i class="fas fa-trash-arrow-up"></i>
+</div>
+<h3 class="step-title">Collection</h3>
+<p class="step-desc">Sourcing HDPE/PP plastic waste from urban centers and recycling partners.</p>
+</div>
+<!-- Step 2: Cleaning -->
+<div class="step-card pos-2">
+<div class="step-number">2</div>
+<div class="step-icon-box">
+<i class="fas fa-soap"></i>
+</div>
+<h3 class="step-title">Clean &amp; Sort</h3>
+<p class="step-desc">Thorough washing and shredding into uniform, contaminant-free flakes.</p>
+</div>
+<!-- Step 3: Extrusion -->
+<div class="step-card pos-3">
+<div class="step-number">3</div>
+<div class="step-icon-box">
+<i class="fas fa-industry"></i>
+</div>
+<h3 class="step-title">Extrusion</h3>
+<p class="step-desc">Melting flakes and mixing with eco-safe color pigments and fire retardants.</p>
+</div>
+<!-- Step 4: Molding -->
+<div class="step-card pos-4">
+<div class="step-number">4</div>
+<div class="step-icon-box">
+<i class="fas fa-cubes-stacked"></i>
+</div>
+<h3 class="step-title">Precision Molding</h3>
+<p class="step-desc">Injection molding creates the high-precision interlocking grid and tiles.</p>
+</div>
+<!-- Step 5: Product -->
+<div class="step-card pos-5">
+<div class="step-number">5</div>
+<div class="step-icon-box">
+<i class="fas fa-box-open"></i>
+</div>
+<h3 class="step-title">WALLGO Ready</h3>
+<p class="step-desc">Quality check, packaging in recycled boxes, and shipping to customers.</p>
+</div>
+</div>
+</div>
+</div>
+          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+</body>
+</html>

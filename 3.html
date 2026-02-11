@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Current Solutions</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8fafc;
+            overflow: hidden;
+            padding: 60px 80px;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #EF4444; /* Red for problem-focused section */
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-line {
+            height: 2px;
+            width: 40px;
+            background-color: #EF4444;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #111827;
+            line-height: 1.1;
+        }
+
+        /* Comparison Grid */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            flex: 1;
+            align-items: stretch;
+            position: relative;
+            z-index: 10;
+        }
+
+        .solution-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border: 1px solid #F3F4F6;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-header {
+            padding: 30px 30px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: #FAFAFA;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5E7EB;
+        }
+
+        .solution-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #1F2937;
+        }
+
+        .card-body {
+            padding: 30px;
+            flex: 1;
+        }
+
+        .pain-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            color: #4B5563;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .pain-icon {
+            color: #EF4444;
+            margin-right: 12px;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Accents based on card type */
+        .card-paint .icon-circle { color: #3B82F6; }
+        .card-tiles .icon-circle { color: #8B5CF6; }
+        .card-pvc .icon-circle { color: #F59E0B; }
+
+        .verdict-box {
+            margin-top: auto;
+            background-color: #FEF2F2;
+            padding: 12px;
+            border-radius: 8px;
+            color: #991B1B;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Decorative Background */
+        .bg-stripe {
+            position: absolute;
+            top: 0;
+            right: 25%;
+            width: 300px;
+            height: 100%;
+            background-color: #F1F5F9;
+            transform: skewX(-12deg);
+            z-index: 0;
+        }
+
+        .bg-grid {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 200px;
+            height: 200px;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-stripe"></div>
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<div class="section-line"></div>
+<p>CURRENT SOLUTIONS</p>
+</div>
+<h1 class="title">Why the old ways don't work</h1>
+</div>
+<!-- Comparison Content -->
+<div class="comparison-container">
+<!-- Card 1: Paint -->
+<div class="solution-card card-paint">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-paint-roller"></i>
+</div>
+<h3 class="solution-name">Traditional Paint</h3>
+</div>
+<div class="card-body">
+<ul class="pain-list">
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Costly cycles:</strong> Requires repainting every 2-3 years to maintain look.</p>
+</li>
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Messy process:</strong> Odors, drips, and needing to cover all furniture.</p>
+</li>
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Downtime:</strong> Room unusable for days during drying.</p>
+</li>
+</ul>
+<div class="verdict-box">Verdict: High Maintenance</div>
+</div>
+</div>
+<!-- Card 2: Tiles -->
+<div class="solution-card card-tiles">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-layer-group"></i>
+</div>
+<h3 class="solution-name">Ceramic Tiles</h3>
+</div>
+<div class="card-body">
+<ul class="pain-list">
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Destructive:</strong> Requires masonry and heavy drilling into walls.</p>
+</li>
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Permanent:</strong> Cannot be removed without damaging the structure.</p>
+</li>
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Expensive labor:</strong> Requires professional installation.</p>
+</li>
+</ul>
+<div class="verdict-box">Verdict: Permanent Commitment</div>
+</div>
+</div>
+<!-- Card 3: PVC Panels -->
+<div class="solution-card card-pvc">
+<div class="card-header">
+<div class="icon-circle">
+<i class="fas fa-triangle-exclamation"></i>
+</div>
+<h3 class="solution-name">PVC Panels</h3>
+</div>
+<div class="card-body">
+<ul class="pain-list">
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Toxic concerns:</strong> Often contain VOCs and harmful chemicals.</p>
+</li>
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Non-recyclable:</strong> Contributes to landfill waste.</p>
+</li>
+<li class="pain-item">
+<i class="fas fa-xmark pain-icon"></i>
+<p><strong>Poor aging:</strong> Prone to yellowing and warping over time.</p>
+</li>
+</ul>
+<div class="verdict-box">Verdict: Eco-Hazard</div>
+</div>
+</div>
+</div>
+</div>
+          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+</body>
+</html>

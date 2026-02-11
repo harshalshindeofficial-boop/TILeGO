@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Product Breakdown</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #F8FAFC;
+            overflow: hidden;
+            padding: 50px 80px;
+        }
+
+        /* Decorative Background */
+        .bg-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border: 1px dashed #CBD5E1;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-circle-2 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 900px;
+            height: 900px;
+            border: 1px solid #F1F5F9;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #059669; /* Emerald 600 */
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-line {
+            height: 2px;
+            width: 40px;
+            background-color: #059669;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #111827;
+            line-height: 1.1;
+        }
+
+        /* Exploded View Area */
+        .content-area {
+            flex: 1;
+            display: flex;
+            position: relative;
+            z-index: 10;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .diagram-container {
+            flex: 1.5;
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Conceptual Isometric Layers */
+        .layer-stack {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            transform-style: preserve-3d;
+            transform: rotateX(60deg) rotateZ(-45deg) scale(0.9);
+        }
+
+        .layer {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 8px;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Layer 1: Adhesive (Bottom) */
+        .layer-1 {
+            background-color: #E2E8F0; /* Slate 200 */
+            border: 2px solid #94A3B8;
+            top: 0;
+            left: 0;
+            transform: translateZ(0px);
+            z-index: 1;
+            opacity: 0.8;
+        }
+        
+        .layer-1::after {
+            content: "ADHESIVE";
+            color: #64748B;
+            font-size: 24px;
+            transform: rotateZ(45deg) rotateX(-60deg); /* Counter rotate text */
+        }
+
+        /* Layer 2: Base Grid (Middle) */
+        .layer-2 {
+            background-color: #065F46; /* Emerald 800 */
+            border: 2px solid #047857;
+            top: 0;
+            left: 0;
+            transform: translateZ(120px);
+            z-index: 2;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.2) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        .layer-2::after {
+            content: "GRID";
+            font-size: 32px;
+            transform: rotateZ(45deg) rotateX(-60deg);
+        }
+
+        /* Layer 3: Tile (Top) */
+        .layer-3 {
+            background-color: #34D399; /* Emerald 400 */
+            border: 1px solid #10B981;
+            top: 0;
+            left: 0;
+            transform: translateZ(240px);
+            z-index: 3;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .layer-3::after {
+            content: "TILE";
+            font-size: 40px;
+            color: #064E3B;
+            transform: rotateZ(45deg) rotateX(-60deg);
+        }
+
+        /* Assembly Line */
+        .assembly-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 300px;
+            background: #CBD5E1;
+            transform: translate(-50%, -50%) translateZ(100px) rotateX(0deg);
+            border-left: 2px dashed #94A3B8;
+            opacity: 0.6;
+        }
+
+        /* Info Panels */
+        .info-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .info-card {
+            background-color: white;
+            border-left: 4px solid #E5E7EB;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .info-card.active-1 { border-left-color: #34D399; }
+        .info-card.active-2 { border-left-color: #059669; }
+        .info-card.active-3 { border-left-color: #94A3B8; }
+
+        .layer-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .badge-1 { background-color: #34D399; color: #064E3B; } /* Tile */
+        .badge-2 { background-color: #059669; } /* Grid */
+        .badge-3 { background-color: #94A3B8; } /* Adhesive */
+
+        .info-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1F2937;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .info-desc {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+        }
+
+        .connector-dot {
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border: 3px solid;
+            border-radius: 50%;
+        }
+
+        .dot-1 { border-color: #34D399; }
+        .dot-2 { border-color: #059669; }
+        .dot-3 { border-color: #94A3B8; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="bg-circle"></div>
+<div class="bg-circle-2"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<div class="section-line"></div>
+<p>PRODUCT BREAKDOWN</p>
+</div>
+<h1 class="title">The 3-Layer System</h1>
+</div>
+<!-- Main Content -->
+<div class="content-area">
+<!-- Info Cards (Left Side) -->
+<div class="info-container">
+<!-- Layer 3: Top -->
+<div class="info-card active-1">
+<div class="connector-dot dot-1"></div>
+<span class="layer-badge badge-1">Layer 3 (Top)</span>
+<h3 class="info-title">Modular Wall Tiles <i class="fas fa-layer-group text-green-500"></i></h3>
+<p class="info-desc">
+                    The aesthetic surface. Clips on/off instantly. Available in various textures (wood, stone, matte) and colors. Made from recycled plastic.
+                </p>
+</div>
+<!-- Layer 2: Middle -->
+<div class="info-card active-2">
+<div class="connector-dot dot-2"></div>
+<span class="layer-badge badge-2">Layer 2 (Core)</span>
+<h3 class="info-title">Snap-Fit Base Grid <i class="fas fa-th text-green-700"></i></h3>
+<p class="info-desc">
+                    The structural skeleton. LEGO-inspired interlocking rails create a perfectly aligned foundation without measuring tools.
+                </p>
+</div>
+<!-- Layer 1: Bottom -->
+<div class="info-card active-3">
+<div class="connector-dot dot-3"></div>
+<span class="layer-badge badge-3">Layer 1 (Base)</span>
+<h3 class="info-title">Adhesive Strips <i class="fas fa-tape text-gray-400"></i></h3>
+<p class="info-desc">
+                    High-tack, residue-free mounting. Attaches the grid to any smooth surface (drywall, glass, tile) and peels off clean.
+                </p>
+</div>
+</div>
+<!-- Visual Diagram (Right Side) -->
+<div class="diagram-container">
+<div class="layer-stack">
+<div class="layer layer-1"></div>
+<div class="layer layer-2"></div>
+<div class="layer layer-3"></div>
+</div>
+</div>
+</div>
+</div>
+          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+</body>
+</html>

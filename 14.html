@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Competitive Advantage</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        width: 1280px;
+        height: 720px;
+        background-color: #ffffff;
+        font-family: 'Inter', sans-serif;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: #F8FAFC;
+        overflow: hidden;
+        padding: 50px 80px;
+    }
+    /* Background Elements */
+    .bg-circle {
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 600px;
+        height: 600px;
+        background-color: #F0FDF4; /* Emerald 50 */
+        border-radius: 50%;
+        z-index: 0;
+    }
+    .bg-dots {
+        position: absolute;
+        bottom: 50px;
+        left: 50px;
+        width: 200px;
+        height: 200px;
+        background-image: radial-gradient(#CBD5E1 2px, transparent 2px);
+        background-size: 20px 20px;
+        z-index: 0;
+    }
+    /* Header */
+    .header {
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 10;
+    }
+    .section-tag {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #059669;
+        margin-bottom: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        border: 1px solid #E5E7EB;
+    }
+    .title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 42px;
+        color: #111827;
+        line-height: 1.1;
+    }
+    /* Content Layout */
+    .content-wrapper {
+        display: flex;
+        gap: 60px;
+        flex: 1;
+        position: relative;
+        z-index: 10;
+    }
+    .checklist-column {
+        flex: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .visual-column {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    /* Checklist Items */
+    .check-item {
+        display: flex;
+        align-items: center;
+        background: white;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E5E7EB;
+        transition: transform 0.2s;
+    }
+    .check-item:hover {
+        transform: translateX(10px);
+        border-color: #34D399;
+    }
+    .check-icon-box {
+        width: 48px;
+        height: 48px;
+        background-color: #ECFDF5;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #059669;
+        font-size: 20px;
+        margin-right: 20px;
+        flex-shrink: 0;
+    }
+    .check-content {
+        flex: 1;
+    }
+    .check-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #1F2937;
+        margin-bottom: 2px;
+    }
+    .check-desc {
+        font-size: 14px;
+        color: #6B7280;
+    }
+    /* Visual Badge */
+    .badge-card {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        border-radius: 24px;
+        padding: 40px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.3);
+        width: 100%;
+        max-width: 350px;
+        position: relative;
+        overflow: hidden;
+    }
+    .badge-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+        color: #A7F3D0;
+    }
+    .badge-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        margin-bottom: 10px;
+        line-height: 1.2;
+    }
+    .badge-subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+        margin-bottom: 30px;
+    }
+    .patent-tag {
+        background-color: rgba(255,255,255,0.2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        backdrop-filter: blur(4px);
+    }
+    /* Decor lines on badge */
+    .badge-line {
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        background: rgba(255,255,255,0.1);
+        left: 0;
+    }
+    .line-1 { top: 20%; transform: rotate(10deg); }
+    .line-2 { bottom: 30%; transform: rotate(-5deg); }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="bg-circle"></div>
+<div class="bg-dots"></div>
+<div class="header">
+<div class="section-tag">
+<i class="fas fa-crown"></i>
+<p>Competitive Advantage</p>
+</div>
+<h1 class="title">Why We Win</h1>
+</div>
+<div class="content-wrapper">
+<div class="checklist-column">
+<!-- Item 1 -->
+<div class="check-item">
+<div class="check-icon-box">
+<i class="fas fa-th"></i>
+</div>
+<div class="check-content">
+<h3 class="check-title">LEGO-Style Removable System</h3>
+<p class="check-desc">The first truly modular interlocking wall solution in the Indian market.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="check-item">
+<div class="check-icon-box">
+<i class="fas fa-leaf"></i>
+</div>
+<div class="check-content">
+<h3 class="check-title">100% Recycled &amp; Eco-Friendly</h3>
+<p class="check-desc">Closed-loop manufacturing using recycled plastic waste, zero virgin plastic.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="check-item">
+<div class="check-icon-box">
+<i class="fas fa-hand-holding-heart"></i>
+</div>
+<div class="check-content">
+<h3 class="check-title">No Drilling, No Damage</h3>
+<p class="check-desc">Adhesive-based base layer protects walls, making it 100% renter-friendly.</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="check-item">
+<div class="check-icon-box">
+<i class="fas fa-stopwatch"></i>
+</div>
+<div class="check-content">
+<h3 class="check-title">Quick Installation</h3>
+<p class="check-desc">Complete room transformation in 2-3 hours vs. days for paint or tiles.</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="check-item">
+<div class="check-icon-box">
+<i class="fas fa-fingerprint"></i>
+</div>
+<div class="check-content">
+<h3 class="check-title">Defensible IP</h3>
+<p class="check-desc">Patent-pending interlocking mechanism creates a strong barrier to entry.</p>
+</div>
+</div>
+</div>
+<div class="visual-column">
+<div class="badge-card">
+<div class="badge-line line-1"></div>
+<div class="badge-line line-2"></div>
+<i class="fas fa-shield-alt badge-icon"></i>
+<h2 class="badge-title">First Mover Advantage</h2>
+<p class="badge-subtitle">Defining a new category in modular interiors.</p>
+<div class="patent-tag">
+<i class="fas fa-file-contract"></i> Patent Pending
+                </div>
+</div>
+</div>
+</div>
+</div>          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+
+</body>
+</html>

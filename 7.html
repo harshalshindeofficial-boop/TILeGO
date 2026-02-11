@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Fire Safety &amp; Premium Touch</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #F8FAFC;
+            overflow: hidden;
+            padding: 60px 80px;
+        }
+
+        /* Background Graphics */
+        .bg-blob-1 {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background-color: #ECFDF5;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-blob-2 {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 500px;
+            height: 500px;
+            background-color: #F0F9FF;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #059669;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: #111827;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #6B7280;
+            margin-top: 10px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Container */
+        .features-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 32px;
+            flex: 1;
+            z-index: 10;
+        }
+
+        .feature-item {
+            flex: 1;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #F3F4F6;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: #34D399;
+        }
+
+        .icon-wrapper {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #F0FDF4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 40px;
+            color: #059669;
+            position: relative;
+        }
+
+        .icon-ring {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px dashed #A7F3D0;
+            border-radius: 50%;
+        }
+
+        .feature-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #1F2937;
+            margin-bottom: 16px;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tags-container {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .feature-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #047857;
+            background-color: #ECFDF5;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        /* Specific Icon Colors */
+        .item-safety .icon-wrapper { background-color: #FFF1F2; color: #E11D48; }
+        .item-safety .icon-ring { border-color: #FECDD3; }
+        .item-safety .feature-tag { background-color: #FFF1F2; color: #BE123C; }
+
+        .item-finish .icon-wrapper { background-color: #F8FAFC; color: #475569; }
+        .item-finish .icon-ring { border-color: #CBD5E1; }
+        .item-finish .feature-tag { background-color: #F1F5F9; color: #475569; }
+
+        .item-durable .icon-wrapper { background-color: #EFF6FF; color: #2563EB; }
+        .item-durable .icon-ring { border-color: #BFDBFE; }
+        .item-durable .feature-tag { background-color: #EFF6FF; color: #1D4ED8; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-blob-1"></div>
+<div class="bg-blob-2"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<i class="fas fa-star"></i>
+<p>PREMIUM QUALITY</p>
+</div>
+<h1 class="title">Safety Meets Style</h1>
+<p class="subtitle">Engineered for real homes. WALLGO isn't just about modularity—it's about upgrading your living standard.</p>
+</div>
+<!-- Features Trio -->
+<div class="features-container">
+<!-- Feature 1: Fire Safety -->
+<div class="feature-item item-safety">
+<div class="icon-wrapper">
+<div class="icon-ring"></div>
+<i class="fas fa-fire-shield-wave"></i>
+</div>
+<h3 class="feature-title">Fire Retardant</h3>
+<p class="feature-desc">Engineered with advanced fire-retardant additives in the plastic mix. Meets residential safety standards for peace of mind.</p>
+<div class="tags-container">
+<span class="feature-tag">Self-Extinguishing</span>
+<span class="feature-tag">Certified Safe</span>
+</div>
+</div>
+<!-- Feature 2: Premium Finish -->
+<div class="feature-item item-finish">
+<div class="icon-wrapper">
+<div class="icon-ring"></div>
+<i class="fas fa-gem"></i>
+</div>
+<h3 class="feature-title">Premium Textures</h3>
+<p class="feature-desc">Not just plastic. Our advanced molding creates realistic textures that look and feel like high-end materials.</p>
+<div class="tags-container">
+<span class="feature-tag">Matte Wood</span>
+<span class="feature-tag">Carrara Marble</span>
+<span class="feature-tag">Raw Concrete</span>
+</div>
+</div>
+<!-- Feature 3: Durability -->
+<div class="feature-item item-durable">
+<div class="icon-wrapper">
+<div class="icon-ring"></div>
+<i class="fas fa-droplet"></i>
+</div>
+<h3 class="feature-title">Durable &amp; Washable</h3>
+<p class="feature-desc">Life happens. WALLGO tiles are 100% waterproof, stain-resistant, and can be wiped clean with a damp cloth.</p>
+<div class="tags-container">
+<span class="feature-tag">Waterproof</span>
+<span class="feature-tag">Scratch Resistant</span>
+<span class="feature-tag">Easy Clean</span>
+</div>
+</div>
+</div>
+</div>
+          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+</body>
+</html>

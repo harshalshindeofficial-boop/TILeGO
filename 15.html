@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Future Roadmap</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        width: 1280px;
+        height: 720px;
+        background-color: #ffffff;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: #F8FAFC;
+        overflow: hidden;
+        padding: 50px 80px;
+    }
+
+    /* Background Elements */
+    .bg-path {
+        position: absolute;
+        top: 55%;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background-color: #E2E8F0;
+        z-index: 0;
+        transform: translateY(-50%);
+    }
+
+    /* Header */
+    .header {
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 10;
+        text-align: center;
+    }
+
+    .section-tag {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #059669;
+        margin-bottom: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        border: 1px solid #E5E7EB;
+    }
+
+    .title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 42px;
+        color: #111827;
+        line-height: 1.1;
+    }
+
+    /* Timeline Container */
+    .timeline-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 10;
+        padding: 0 20px;
+    }
+
+    /* Timeline Cards */
+    .timeline-card {
+        width: 260px;
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E5E7EB;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+    .timeline-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.15);
+        border-color: #34D399;
+    }
+
+    /* Connector Dot */
+    .connector-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: white;
+        border: 4px solid #CBD5E1;
+        position: absolute;
+        z-index: 20;
+    }
+
+    /* Card Positioning (Alternating) */
+    .card-top {
+        margin-bottom: 80px; /* Push up from center line */
+    }
+    .card-top .connector-dot {
+        bottom: -52px; /* Position dot on the line */
+        border-color: #059669; /* Active color */
+    }
+    .card-top::after {
+        content: '';
+        position: absolute;
+        bottom: -40px;
+        left: 50%;
+        width: 2px;
+        height: 40px;
+        background-color: #E2E8F0;
+        transform: translateX(-50%);
+    }
+
+    .card-bottom {
+        margin-top: 80px; /* Push down from center line */
+    }
+    .card-bottom .connector-dot {
+        top: -52px; /* Position dot on the line */
+        border-color: #34D399; /* Secondary active color */
+    }
+    .card-bottom::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        width: 2px;
+        height: 40px;
+        background-color: #E2E8F0;
+        transform: translateX(-50%);
+    }
+
+    /* Content Styling */
+    .phase-badge {
+        background-color: #ECFDF5;
+        color: #047857;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        display: inline-block;
+    }
+
+    .year-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6B7280;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .phase-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #1F2937;
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
+
+    .phase-desc {
+        font-size: 13px;
+        color: #6B7280;
+        line-height: 1.5;
+    }
+
+    .card-icon {
+        width: 48px;
+        height: 48px;
+        background-color: #F8FAFC;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        color: #059669;
+        margin-bottom: 16px;
+    }
+
+    /* Color variations for phases */
+    .phase-1 .card-icon { color: #059669; background: #ECFDF5; }
+    .phase-2 .card-icon { color: #0891B2; background: #ECFEFF; }
+    .phase-3 .card-icon { color: #2563EB; background: #EFF6FF; }
+    .phase-4 .card-icon { color: #7C3AED; background: #F5F3FF; }
+
+    .phase-1 .phase-badge { color: #047857; background: #ECFDF5; }
+    .phase-2 .phase-badge { color: #0E7490; background: #ECFEFF; }
+    .phase-3 .phase-badge { color: #1D4ED8; background: #EFF6FF; }
+    .phase-4 .phase-badge { color: #6D28D9; background: #F5F3FF; }
+
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Line -->
+<div class="bg-path"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<i class="fas fa-map-signs"></i>
+<p>Vision</p>
+</div>
+<h1 class="title">Future Roadmap</h1>
+</div>
+<!-- Timeline Wrapper -->
+<div class="timeline-wrapper">
+<!-- Phase 1 (Top) -->
+<div class="timeline-card card-top phase-1">
+<div class="connector-dot"></div>
+<span class="phase-badge">Phase 1</span>
+<div class="card-icon">
+<i class="fas fa-layer-group"></i>
+</div>
+<p class="year-text">Year 1</p>
+<h3 class="phase-title">Master Wall Tiles</h3>
+<p class="phase-desc">Launch core product line. Establish D2C channels and validate market fit with early adopters.</p>
+</div>
+<!-- Phase 2 (Bottom) -->
+<div class="timeline-card card-bottom phase-2">
+<div class="connector-dot"></div>
+<span class="phase-badge">Phase 2</span>
+<div class="card-icon">
+<i class="fas fa-palette"></i>
+</div>
+<p class="year-text">Year 1 - 2</p>
+<h3 class="phase-title">Expand Finishes</h3>
+<p class="phase-desc">Introduce premium textures (Wood, Stone, Marble) and expanded color palette based on feedback.</p>
+</div>
+<!-- Phase 3 (Top) -->
+<div class="timeline-card card-top phase-3">
+<div class="connector-dot"></div>
+<span class="phase-badge">Phase 3</span>
+<div class="card-icon">
+<i class="fas fa-border-all"></i>
+</div>
+<p class="year-text">Year 2 - 3</p>
+<h3 class="phase-title">Modular Flooring</h3>
+<p class="phase-desc">Leverage interlocking technology to launch removable flooring solutions for renters.</p>
+</div>
+<!-- Phase 4 (Bottom) -->
+<div class="timeline-card card-bottom phase-4">
+<div class="connector-dot"></div>
+<span class="phase-badge">Phase 4</span>
+<div class="card-icon">
+<i class="fas fa-globe-asia"></i>
+</div>
+<p class="year-text">Year 3+</p>
+<h3 class="phase-title">Pan-India Scale</h3>
+<p class="phase-desc">National distribution network, retail partnerships, and setup of localized recycling hubs.</p>
+</div>
+</div>
+</div>          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+
+</body>
+</html>

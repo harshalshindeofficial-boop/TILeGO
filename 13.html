@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Marketing &amp; Distribution</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #F8FAFC;
+            overflow: hidden;
+            padding: 50px 80px;
+        }
+
+        /* Decorative Elements */
+        .bg-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-color: #F0FDF4; /* Emerald 50 */
+            z-index: 0;
+            border-top-left-radius: 100% 50%;
+            border-top-right-radius: 100% 50%;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #059669;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #111827;
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #6B7280;
+            margin-top: 10px;
+        }
+
+        /* Channels Grid */
+        .channels-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .channel-card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .channel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.15);
+            border-color: #A7F3D0;
+        }
+
+        .channel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #E2E8F0;
+            transition: background-color 0.3s;
+        }
+
+        .channel-card:hover::before {
+            background-color: #059669;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #F1F5F9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 32px;
+            color: #64748B;
+            transition: all 0.3s;
+        }
+
+        .channel-card:hover .icon-circle {
+            background-color: #ECFDF5;
+            color: #059669;
+            transform: scale(1.1);
+        }
+
+        .channel-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1F2937;
+            margin-bottom: 12px;
+            height: 44px; /* Fixed height for alignment */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .channel-desc {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .channel-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background-color: #F3F4F6;
+            color: #4B5563;
+        }
+        
+        /* Arrow Connectors */
+        .connector {
+            position: absolute;
+            top: 40%;
+            right: -15px;
+            width: 30px;
+            height: 2px;
+            background-color: #CBD5E1;
+            z-index: 5;
+            display: none; /* Hidden by default, can enable if flow is sequential */
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-wave"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<i class="fas fa-bullhorn"></i>
+<p>Go-To-Market</p>
+</div>
+<h1 class="title">Marketing &amp; Distribution</h1>
+<p class="subtitle">A multi-channel strategy to capture both impulse buyers and institutional clients.</p>
+</div>
+<!-- Channels Row -->
+<div class="channels-wrapper">
+<!-- Channel 1: D2C -->
+<div class="channel-card">
+<div class="icon-circle">
+<i class="fas fa-shopping-bag"></i>
+</div>
+<h3 class="channel-title">Direct-to-Consumer</h3>
+<p class="channel-desc">Sales via own website &amp; marketplaces. Targeted Instagram/Pinterest ads driving traffic to custom wall builder.</p>
+<span class="channel-tag">High Margin</span>
+</div>
+<!-- Channel 2: Designers -->
+<div class="channel-card">
+<div class="icon-circle">
+<i class="fas fa-drafting-compass"></i>
+</div>
+<h3 class="channel-title">Designer Network</h3>
+<p class="channel-desc">Partnership program for interior designers. They recommend WALLGO as a quick fix for budget-constrained clients.</p>
+<span class="channel-tag">Referral Model</span>
+</div>
+<!-- Channel 3: B2B -->
+<div class="channel-card">
+<div class="icon-circle">
+<i class="fas fa-building"></i>
+</div>
+<h3 class="channel-title">B2B Corporate</h3>
+<p class="channel-desc">Direct sales to co-working spaces, cafes, and offices needing flexible branding and rapid interior turnover.</p>
+<span class="channel-tag">Volume Sales</span>
+</div>
+<!-- Channel 4: Influencers -->
+<div class="channel-card">
+<div class="icon-circle">
+<i class="fas fa-video"></i>
+</div>
+<h3 class="channel-title">Content Creators</h3>
+<p class="channel-desc">"Room Makeover" challenges with YouTube &amp; TikTok DIY influencers. Showing ease of installation via viral demos.</p>
+<span class="channel-tag">Brand Awareness</span>
+</div>
+</div>
+</div>          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+
+</body>
+</html>

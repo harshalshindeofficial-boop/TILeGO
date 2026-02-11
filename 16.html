@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Closing / Ask</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        width: 1280px;
+        height: 720px;
+        background-color: #ffffff;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #F8FAFC;
+        overflow: hidden;
+        padding: 50px;
+    }
+
+    /* Background Elements */
+    .bg-circle-1 {
+        position: absolute;
+        top: -150px;
+        left: -150px;
+        width: 600px;
+        height: 600px;
+        background-color: #ECFDF5; /* Emerald 50 */
+        border-radius: 50%;
+        z-index: 0;
+    }
+    
+    .bg-circle-2 {
+        position: absolute;
+        bottom: -200px;
+        right: -100px;
+        width: 700px;
+        height: 700px;
+        background-color: #F0F9FF; /* Sky 50 */
+        border-radius: 50%;
+        z-index: 0;
+    }
+
+    .grid-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 1;
+    }
+
+    /* Main Content */
+    .content-wrapper {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        max-width: 900px;
+    }
+
+    .brand-logo {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 24px;
+        color: #059669;
+        margin-bottom: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .main-headline {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 56px;
+        line-height: 1.1;
+        color: #111827;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+    }
+
+    .highlight-text {
+        color: #059669;
+        position: relative;
+        display: inline-block;
+    }
+    
+    /* Underline decoration using box-shadow instead of gradient */
+    .highlight-text::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 5px;
+        width: 100%;
+        height: 8px;
+        background-color: #A7F3D0; /* Emerald 200 */
+        z-index: -1;
+        opacity: 0.6;
+    }
+
+    .sub-headline {
+        font-size: 20px;
+        color: #4B5563;
+        margin-bottom: 50px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* The Ask Card */
+    .ask-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .ask-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px 50px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border: 2px solid #E5E7EB;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 300px;
+        transition: transform 0.3s;
+    }
+    
+    .ask-card:hover {
+        transform: translateY(-5px);
+        border-color: #34D399;
+    }
+
+    .ask-label {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #6B7280;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+    }
+
+    .ask-amount {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 48px;
+        color: #059669;
+        margin-bottom: 5px;
+        line-height: 1;
+    }
+
+    .ask-detail {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1F2937;
+    }
+
+    .divider {
+        width: 1px;
+        height: 80px;
+        background-color: #CBD5E1;
+        align-self: center;
+    }
+
+    /* Contact Info */
+    .contact-bar {
+        background: white;
+        padding: 15px 40px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 40px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E5E7EB;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #374151;
+    }
+
+    .contact-icon {
+        width: 36px;
+        height: 36px;
+        background-color: #F3F4F6;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #059669;
+        font-size: 16px;
+    }
+    
+    /* QR Placeholder */
+    .qr-box {
+        position: absolute;
+        bottom: 50px;
+        right: 50px;
+        background: white;
+        padding: 10px;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        border: 1px solid #E5E7EB;
+        z-index: 20;
+    }
+    
+    .qr-image {
+        width: 80px;
+        height: 80px;
+        background-color: #F1F5F9;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94A3B8;
+        font-size: 24px;
+        border-radius: 8px;
+    }
+    
+    .qr-text {
+        font-size: 10px;
+        font-weight: 700;
+        color: #6B7280;
+        text-transform: uppercase;
+    }
+
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-circle-1"></div>
+<div class="bg-circle-2"></div>
+<div class="grid-pattern"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Logo -->
+<div class="brand-logo">
+<i class="fas fa-layer-group"></i>
+            WALLGO
+        </div>
+<!-- Headlines -->
+<h1 class="main-headline">
+            Join us in building the future of<br/>
+<span class="highlight-text">sustainable interiors.</span>
+</h1>
+<p class="sub-headline">
+            We are redefining how urban India lives, one removable wall at a time.
+            <br/>Simple. Sustainable. Smart.
+        </p>
+<!-- The Ask -->
+<div class="ask-container">
+<div class="ask-card">
+<p class="ask-label">Seeking Investment</p>
+<p class="ask-amount">₹35 Lakhs</p>
+<p class="ask-detail">for 10% Equity</p>
+</div>
+<div class="divider"></div>
+<div class="ask-card" style="border-color: #3B82F6; min-width: 250px;">
+<p class="ask-label" style="color: #60A5FA;">Or Mentorship</p>
+<div style="font-size: 32px; color: #2563EB; margin: 10px 0;">
+<i class="fas fa-handshake"></i>
+</div>
+<p class="ask-detail">Strategic Advisory</p>
+</div>
+</div>
+<!-- Contact Info -->
+<div class="contact-bar">
+<div class="contact-item">
+<div class="contact-icon"><i class="fas fa-user"></i></div>
+<span>Founders Team</span>
+</div>
+<div class="contact-item">
+<div class="contact-icon"><i class="fas fa-envelope"></i></div>
+<span>invest@wallgo.in</span>
+</div>
+<div class="contact-item">
+<div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+<span>+91 98765 43210</span>
+</div>
+<div class="contact-item">
+<div class="contact-icon"><i class="fas fa-globe"></i></div>
+<span>www.wallgo.in</span>
+</div>
+</div>
+</div>
+<!-- QR Code (Fixed Bottom Right) -->
+<div class="qr-box">
+<div class="qr-image">
+<i class="fas fa-qrcode"></i>
+</div>
+<p class="qr-text">Scan Deck</p>
+</div>
+</div>          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+
+</body>
+</html>

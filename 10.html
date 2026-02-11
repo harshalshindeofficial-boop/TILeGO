@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Business Model</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #F8FAFC;
+            overflow: hidden;
+            padding: 50px 80px;
+        }
+
+        /* Decorative Elements */
+        .bg-circle-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #ECFDF5; /* Emerald 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-circle-2 {
+            position: absolute;
+            bottom: -50px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background-color: #F1F5F9; /* Slate 100 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #059669;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #111827;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #6B7280;
+            margin-top: 10px;
+            max-width: 600px;
+        }
+
+        /* Business Model Grid */
+        .model-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .model-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5E7EB;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #34D399;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .icon-primary { background-color: #ECFDF5; color: #059669; }
+        .icon-secondary { background-color: #F0F9FF; color: #0284C7; }
+        .icon-tertiary { background-color: #FFF7ED; color: #EA580C; }
+        .icon-quaternary { background-color: #F3F4F6; color: #4B5563; }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .badge-green { background-color: #ECFDF5; color: #047857; }
+        .badge-blue { background-color: #F0F9FF; color: #0369A1; }
+        .badge-orange { background-color: #FFF7ED; color: #C2410C; }
+        .badge-gray { background-color: #F3F4F6; color: #374151; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-circle-1"></div>
+<div class="bg-circle-2"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<i class="fas fa-coins"></i>
+<p>BUSINESS MODEL</p>
+</div>
+<h1 class="title">How We Generate Revenue</h1>
+<p class="subtitle">A scalable mix of direct sales, packaged kits, and B2B partnerships designed for high retention.</p>
+</div>
+<!-- Cards Grid -->
+<div class="model-grid">
+<!-- Card 1: Unit Sales -->
+<div class="model-card">
+<div class="icon-box icon-primary">
+<i class="fas fa-ruler-combined"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Per Sq. Ft. Model</h3>
+<p class="card-desc">Our primary revenue driver. Flexible pricing for custom wall dimensions, allowing customers to buy exactly what they need.</p>
+<div class="feature-list">
+<span class="badge badge-green">High Margin</span>
+<span class="badge badge-green">Base Product</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Starter Kits -->
+<div class="model-card">
+<div class="icon-box icon-secondary">
+<i class="fas fa-box-open"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Pre-Packaged Starter Kits</h3>
+<p class="card-desc">Convenient, boxed solutions for standard wall sections. Eases the buying decision for first-time users.</p>
+<div class="feature-list">
+<span class="badge badge-blue">10 Sq Ft</span>
+<span class="badge badge-blue">25 Sq Ft</span>
+<span class="badge badge-blue">50 Sq Ft</span>
+</div>
+</div>
+</div>
+<!-- Card 3: B2B -->
+<div class="model-card">
+<div class="icon-box icon-tertiary">
+<i class="fas fa-building"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Enterprise &amp; Bulk</h3>
+<p class="card-desc">Custom high-volume orders for coworking spaces, hotel chains, and office fit-outs with volume discounts.</p>
+<div class="feature-list">
+<span class="badge badge-orange">High AOV</span>
+<span class="badge badge-orange">Recurring</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Services -->
+<div class="model-card">
+<div class="icon-box icon-quaternary">
+<i class="fas fa-tools"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Installation Services</h3>
+<p class="card-desc">Optional "We Do It For You" add-on service. Partnering with local gig-economy workers for professional setup.</p>
+<div class="feature-list">
+<span class="badge badge-gray">Service Fee</span>
+<span class="badge badge-gray">Value Add</span>
+</div>
+</div>
+</div>
+</div>
+</div>          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+
+</body>
+</html>

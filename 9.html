@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WALLGO - Market Opportunity</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/map/js/world.js"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: #F8FAFC;
+            overflow: hidden;
+            padding: 50px 80px;
+        }
+
+        /* Abstract Map Background Decoration */
+        .bg-map-dots {
+            position: absolute;
+            right: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 700px;
+            height: 700px;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.5;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #059669;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #111827;
+            line-height: 1.1;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Left Side: Stats Cards */
+        .stats-column {
+            flex: 0 0 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #E5E7EB;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateX(5px);
+            border-left-color: #34D399;
+        }
+
+        .stat-card.primary { border-left-color: #059669; }
+        .stat-card.secondary { border-left-color: #10B981; }
+        .stat-card.tertiary { border-left-color: #6EE7B7; }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 40px;
+            color: #1F2937;
+            line-height: 1;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .stat-unit {
+            font-size: 16px;
+            font-weight: 600;
+            color: #6B7280;
+            text-transform: uppercase;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4B5563;
+            margin-bottom: 4px;
+        }
+        
+        .stat-desc {
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+
+        /* Right Side: Map Visualization */
+        .map-column {
+            flex: 1;
+            position: relative;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            border: 1px solid #F1F5F9;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+        
+        .map-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1F2937;
+        }
+        
+        .legend-container {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .dot-tier1 { background-color: #059669; box-shadow: 0 0 0 2px #A7F3D0; }
+        .dot-tier2 { background-color: #6EE7B7; }
+
+        #india-map {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+        }
+        
+        /* Highlight Badge */
+        .market-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ECFDF5;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid #A7F3D0;
+            z-index: 20;
+        }
+        
+        .badge-text {
+            color: #047857;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-map-dots"></div>
+<!-- Header -->
+<div class="header">
+<div class="section-tag">
+<i class="fas fa-chart-pie"></i>
+<p>MARKET OPPORTUNITY</p>
+</div>
+<h1 class="title">Urban India is Ready</h1>
+<p style="font-size: 16px; color: #6B7280; max-width: 600px; margin-top: 8px;">
+            A massive, untapped market of renters and young homeowners looking for flexible, sustainable interior solutions.
+        </p>
+</div>
+<!-- Content -->
+<div class="content-wrapper">
+<!-- Left: Stats -->
+<div class="stats-column">
+<!-- Stat 1 -->
+<div class="stat-card primary">
+<div class="stat-number">
+                    50M+ <span class="stat-unit">Households</span>
+</div>
+<div class="stat-label">Addressable Rental Market</div>
+<p class="stat-desc">Urban rental households across Tier 1 &amp; 2 cities facing strict modification rules.</p>
+</div>
+<!-- Stat 2 -->
+<div class="stat-card secondary">
+<div class="stat-number">
+                    ₹35k <span class="stat-unit">Crore</span>
+</div>
+<div class="stat-label">Home Decor Market Size</div>
+<p class="stat-desc">The organized interior market is booming, growing at 10% CAGR annually.</p>
+</div>
+<!-- Stat 3 -->
+<div class="stat-card tertiary">
+<div class="stat-number">
+                    67% <span class="stat-unit">Growth</span>
+</div>
+<div class="stat-label">Eco-Conscious Consumers</div>
+<p class="stat-desc">Millennials &amp; Gen Z actively seeking sustainable alternatives to PVC and plastics.</p>
+</div>
+</div>
+<!-- Right: Map -->
+<div class="map-column">
+<div class="map-header">
+<h3 class="map-title">Target Expansion</h3>
+<div class="legend-container">
+<div class="legend-item"><div class="dot dot-tier1"></div> Tier 1 (Launch)</div>
+<div class="legend-item"><div class="dot dot-tier2"></div> Tier 2 (Expansion)</div>
+</div>
+</div>
+<div id="india-map"></div>
+<!-- Floating Highlight Badge -->
+<div class="market-badge">
+<p class="badge-text"><i class="fas fa-bullseye"></i> Focus: High-Density Metros</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Initialize ECharts Map
+        var chart = echarts.init(document.getElementById('india-map'));
+
+        // Load India Map JSON
+        var indiaJson = "https://raw.githubusercontent.com/geohacker/india/master/district/india_district.geojson"; 
+        
+        // Since we can't fetch external GeoJSON reliably in this environment without CORS issues or complex setups, 
+        // we will use a simplified programmatic approach using ECharts built-in generic map or simplified coordinates 
+        // to simulate the visual effect requested.
+        
+        // However, for a high-fidelity mockup, let's create a stylized scatter plot on a blank canvas that *looks* like a distribution map
+        // or use a pre-registered map if available. 
+        // Given limitations, we will use a robust fallback: A scatter plot that mimics the geographic distribution of Indian cities.
+        
+        var cityData = [
+            {name: 'Delhi NCR', value: [77.1025, 28.7041, 100], type: 'Tier 1'},
+            {name: 'Mumbai', value: [72.8777, 19.0760, 100], type: 'Tier 1'},
+            {name: 'Bengaluru', value: [77.5946, 12.9716, 100], type: 'Tier 1'},
+            {name: 'Chennai', value: [80.2707, 13.0827, 80], type: 'Tier 1'},
+            {name: 'Hyderabad', value: [78.4867, 17.3850, 80], type: 'Tier 1'},
+            {name: 'Pune', value: [73.8567, 18.5204, 70], type: 'Tier 2'},
+            {name: 'Ahmedabad', value: [72.5714, 23.0225, 70], type: 'Tier 2'},
+            {name: 'Jaipur', value: [75.7873, 26.9124, 60], type: 'Tier 2'},
+            {name: 'Lucknow', value: [80.9462, 26.8467, 60], type: 'Tier 2'},
+            {name: 'Kolkata', value: [88.3639, 22.5726, 80], type: 'Tier 1'},
+            {name: 'Chandigarh', value: [76.7794, 30.7333, 60], type: 'Tier 2'},
+            {name: 'Indore', value: [75.8577, 22.7196, 50], type: 'Tier 2'}
+        ];
+
+        // Simplified approximate relative coordinates for visual representation without actual GeoJSON
+        // Normalizing loosely to 0-100 grid for visual placement
+        var visualData = [
+            {name: 'Delhi NCR', x: 35, y: 25, size: 25, color: '#059669'},
+            {name: 'Mumbai', x: 25, y: 55, size: 25, color: '#059669'},
+            {name: 'Bengaluru', x: 35, y: 75, size: 25, color: '#059669'},
+            {name: 'Chennai', x: 45, y: 78, size: 20, color: '#059669'},
+            {name: 'Hyderabad', x: 40, y: 60, size: 20, color: '#059669'},
+            {name: 'Kolkata', x: 70, y: 45, size: 20, color: '#059669'},
+            {name: 'Pune', x: 28, y: 58, size: 15, color: '#6EE7B7'},
+            {name: 'Ahmedabad', x: 22, y: 45, size: 15, color: '#6EE7B7'},
+            {name: 'Jaipur', x: 30, y: 35, size: 15, color: '#6EE7B7'},
+            {name: 'Lucknow', x: 50, y: 35, size: 15, color: '#6EE7B7'},
+            {name: 'Chandigarh', x: 35, y: 20, size: 15, color: '#6EE7B7'},
+            {name: 'Indore', x: 32, y: 48, size: 15, color: '#6EE7B7'}
+        ];
+
+        var option = {
+            backgroundColor: '#ffffff',
+            grid: {
+                top: 20, bottom: 20, left: 20, right: 20
+            },
+            xAxis: {
+                show: false,
+                min: 0,
+                max: 100
+            },
+            yAxis: {
+                show: false,
+                min: 0,
+                max: 100,
+                inverse: true // Map projection style
+            },
+            series: [
+                {
+                    type: 'effectScatter',
+                    symbolSize: function (data) {
+                        return data[2];
+                    },
+                    data: visualData.map(item => {
+                        return {
+                            value: [item.x, item.y, item.size],
+                            itemStyle: { color: item.color },
+                            name: item.name
+                        }
+                    }),
+                    label: {
+                        show: true,
+                        position: 'right',
+                        formatter: '{b}',
+                        fontFamily: 'Inter',
+                        fontSize: 12,
+                        fontWeight: 'bold',
+                        color: '#374151',
+                        distance: 10
+                    },
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowColor: 'rgba(5, 150, 105, 0.5)'
+                    },
+                    rippleEffect: {
+                        brushType: 'stroke',
+                        scale: 3
+                    }
+                }
+            ]
+        };
+        
+        // Add a simplistic outline of India using SVG path if needed, but for abstract pitch decks, 
+        // the city clusters often tell the story better than a precise border.
+        // We will stick to the sleek scatter plot for the "Abstract Tech Map" look.
+
+        chart.setOption(option);
+        
+        window.addEventListener('resize', function() {
+            chart.resize();
+        });
+    </script>          <div style="text-align:center; margin-top:40px;">
+
+  <button onclick="window.location.href='1.html'">1</button>
+  <button onclick="window.location.href='2.html'">2</button>
+  <button onclick="window.location.href='3.html'">3</button>
+  <button onclick="window.location.href='4.html'">4</button>
+  <button onclick="window.location.href='5.html'">5</button>
+  <button onclick="window.location.href='6.html'">6</button>
+  <button onclick="window.location.href='7.html'">7</button>
+  <button onclick="window.location.href='8.html'">8</button>
+  <button onclick="window.location.href='9.html'">9</button>
+  <button onclick="window.location.href='10.html'">10</button>
+  <button onclick="window.location.href='11.html'">11</button>
+  <button onclick="window.location.href='12.html'">12</button>
+  <button onclick="window.location.href='13.html'">13</button>
+  <button onclick="window.location.href='14.html'">14</button>
+  <button onclick="window.location.href='15.html'">15</button>
+  <button onclick="window.location.href='16.html'">16</button>
+
+</div>
+
+</body>
+</html>
